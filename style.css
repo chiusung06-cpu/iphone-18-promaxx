@@ -1,0 +1,227 @@
+
+/* IPHONE 18 PRO MAX SIMULATOR */
+/* PREMIUM USER INTERFACE */
+
+:root {
+  --bg: #080b12;
+  --text: #ffffff;
+  --glass: rgba(255,255,255,.16);
+  --border: rgba(255,255,255,.25);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+#phone {
+  width: 100%;
+  height: 100dvh;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 20% 15%, #526b91 0%, transparent 40%),
+    linear-gradient(145deg, #202c40, #080b12 75%);
+}
+
+.status {
+  height: 55px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 28px;
+  font-size: 15px;
+  font-weight: 700;
+  position: relative;
+  z-index: 12;
+}
+
+.island {
+  width: 110px;
+  height: 31px;
+  border-radius: 30px;
+  background: #000;
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  transition: width .3s ease;
+}
+
+.island:active {
+  width: 180px;
+}
+
+#lock {
+  position: absolute;
+  inset: 55px 0 0;
+  text-align: center;
+  padding-top: 100px;
+  background:
+    radial-gradient(circle at 50% 35%, #7794b8, transparent 45%),
+    linear-gradient(160deg, #526d91, #17263f, #080b16);
+  z-index: 2;
+}
+
+.date {
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.time {
+  font-size: 76px;
+  font-weight: 300;
+  letter-spacing: -3px;
+  margin: 12px;
+}
+
+.unlock {
+  margin-top: 180px;
+  border: 1px solid var(--border);
+  padding: 14px 30px;
+  border-radius: 30px;
+  background: var(--glass);
+  color: white;
+  font-size: 17px;
+  backdrop-filter: blur(20px);
+}
+
+#home {
+  position: absolute;
+  inset: 55px 0 0;
+  display: none;
+  padding: 25px;
+  animation: appear .35s ease;
+}
+
+#home h2 {
+  font-size: 29px;
+  font-weight: 700;
+}
+
+#home p {
+  margin-top: 8px;
+  color: #ddd;
+}
+
+.apps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px 12px;
+  margin-top: 55px;
+  text-align: center;
+}
+
+.app {
+  cursor: pointer;
+  font-size: 12px;
+  transition: transform .2s;
+}
+
+.app:active {
+  transform: scale(.88);
+}
+
+.icon {
+  width: 62px;
+  height: 62px;
+  border-radius: 18px;
+  margin: 0 auto 7px;
+  display: grid;
+  place-items: center;
+  font-size: 29px;
+  background: linear-gradient(145deg, #555, #222);
+  box-shadow: 0 5px 15px #0005;
+}
+
+#dock {
+  position: absolute;
+  bottom: 22px;
+  left: 5%;
+  width: 90%;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  background: rgba(255,255,255,.17);
+  backdrop-filter: blur(25px);
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+
+#dock > div {
+  font-size: 29px;
+  cursor: pointer;
+}
+
+#dock .icon {
+  width: 48px;
+  height: 48px;
+}
+
+#window {
+  position: absolute;
+  inset: 0;
+  display: none;
+  background: #f4f4f6;
+  color: #111;
+  z-index: 30;
+  padding: 65px 22px;
+  animation: appear .25s ease;
+  overflow-y: auto;
+}
+
+#window h1 {
+  font-size: 30px;
+  margin-top: 25px;
+}
+
+#window button {
+  border: 0;
+  padding: 13px 22px;
+  border-radius: 15px;
+  background: #ddd;
+  color: #111;
+  font-size: 16px;
+}
+
+button {
+  cursor: pointer;
+  transition: transform .2s;
+}
+
+button:active {
+  transform: scale(.95);
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: scale(.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (min-width: 600px) {
+  #phone {
+    max-width: 430px;
+    margin: auto;
+    border-radius: 35px;
+    border: 3px solid #555;
+  }
+}
